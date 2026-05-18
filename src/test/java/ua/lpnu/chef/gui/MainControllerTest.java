@@ -193,4 +193,29 @@ public class MainControllerTest extends ApplicationTest {
                     .anyMatch(veg -> veg.getName().equals(updatedName) && veg.getPricePerKg() == 150.0);
         });
     }
+
+    @Test
+    public void shouldSaveSaladToSandboxDatabaseSuccessfully() {
+        // Arrange: готуємо салат, щоб він не був порожнім
+        clickOn("Tomato");
+        clickOn("#weightField").write("150");
+        clickOn("Add to Salad");
+
+        // Act: відкриваємо вікно збереження
+        clickOn("Save Recipe");
+
+        // Перевіряємо наявність діалогу за його внутрішнім Header-текстом
+        verifyThat("Give a unique name to your creation:", isVisible());
+
+        // ОНОВЛЕННЯ 1: клікаємо в поле, стираємо дефолтний текст (із запасом на 30 символів)
+        // і впевнено пишемо нашу чисту назву "test2"
+        clickOn(".text-input").eraseText(30).write("test2");
+        clickOn("OK");
+
+        // ОНОВЛЕННЯ 2: перевіряємо РЕАЛЬНИЙ текст повідомлення, який рендериться всередині сцени
+        verifyThat("Salad recipe 'test2' saved successfully!", isVisible());
+
+        // Фінальний клік по кнопці OK у вікні успіху, щоб закрити його
+        clickOn("OK");
+    }
 }
